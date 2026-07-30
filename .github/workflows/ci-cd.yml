@@ -3,6 +3,7 @@ name: Lumina Components CI/CD
 on:
   push:
     branches: [main, master]
+    tags: ['v*']
   pull_request:
     branches: [main, master]
 
@@ -38,7 +39,7 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium
       - run: npm run lint
-      - name: "Run all tests with coverage (threshold: 80%)"
+      - name: Run all tests with coverage
         run: npx vitest run --coverage --project components
       - run: npm run build
       - uses: actions/upload-artifact@v4
@@ -63,7 +64,7 @@ jobs:
           path: storybook-static/
 
   deploy:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: [ci, storybook-preview]
     name: Publish to npm
     runs-on: ubuntu-latest
