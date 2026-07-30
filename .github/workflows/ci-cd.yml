@@ -17,6 +17,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install chromium
       - run: npm run lint
       - run: npm test
       - run: npm run build
