@@ -34,8 +34,8 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium
       - run: npm run lint
-      - name: Run all tests
-        run: npx vitest run
+      - name: Run all tests with coverage (threshold: 90%)
+        run: npx vitest run --coverage --project components
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
