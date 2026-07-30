@@ -8,7 +8,7 @@
 <p align="center">
   <strong>A modern, accessible, and feature-rich React component library.</strong>
   <br>
-  Beautiful UI primitives built with <a href="https://react.dev">React 19</a>, <a href="https://www.typescriptlang.org">TypeScript</a>, and <a href="https://class-variance-authority.com">CVA</a>.
+  Beautiful UI primitives built with <a href="https://react.dev">React 19</a>, <a href="https://www.typescriptlang.org">TypeScript</a>, and <a href="https://cva.style">class-variance-authority</a>.
 </p>
 
 <p align="center">
@@ -16,7 +16,8 @@
   <a href="#-getting-started">Getting Started</a> •
   <a href="#-documentation">Documentation</a> •
   <a href="#-development">Development</a> •
-  <a href="#-testing">Testing</a>
+  <a href="#-testing">Testing</a> •
+  <a href="#-contributing">Contributing</a>
 </p>
 
 <p align="center">
@@ -33,33 +34,33 @@
 ## ✨ Features
 
 - **26 production-ready components** — everything from buttons to datepickers
-- **Accessible by design** — full ARIA support, keyboard navigation, and screen reader friendly
-- **Dark mode ready** — works seamlessly with your theming strategy
-- **Customizable styling** — SCSS Modules + CVA variant system
-- **TypeScript first** — fully typed with comprehensive generics
-- **Tested thoroughly** — unit + browser tests with Vitest and Playwright
-- **Storybook documentation** — interactive playground for every component
-- **Tree-shakeable** — import only what you need
-- **No external runtime dependencies** — lightweight and fast
+- **Accessible by design** — full ARIA support, keyboard navigation, and screen-reader support
+- **Dark mode ready** — works seamlessly with your existing theming strategy
+- **Customizable styling** — SCSS Modules paired with a CVA-based variant system
+- **TypeScript first** — fully typed, with comprehensive generics
+- **Thoroughly tested** — unit and browser tests powered by Vitest and Playwright
+- **Storybook documentation** — an interactive playground for every component
+- **Tree-shakeable** — import only what you use
+- **Minimal footprint** — no unnecessary runtime dependencies
 
 ## 🧩 Components
 
 | Component | Description |
-|-----------|-------------|
+|---|---|
 | **Accordion** | Collapsible content sections with smooth animations |
 | **Avatar** | User avatar with image fallback and status indicators |
 | **Badge** | Notification and status badges |
 | **Breadcrumb** | Navigation trail with auto-collapse |
 | **Button** | Multi-variant button (`primary`, `secondary`, `outline`, `ghost`, `danger`) with icon support |
 | **Calendar** | Full-featured date calendar with multi-select |
-| **Carousel** | Touch-enabled image/content carousel |
+| **Carousel** | Touch-enabled image and content carousel |
 | **Checkbox** | Custom checkbox with indeterminate state |
 | **DatePicker** | Date picker with calendar dropdown |
 | **Drawer** | Slide-in panels for navigation and content |
 | **IconButton** | Round icon button with tooltip integration |
 | **Modal** | Accessible modal dialog with portal rendering |
 | **MultiSelect** | Multi-value select with search and grouping |
-| **Pagination** | Full-featured pagination with Ant Design + Material UI features |
+| **Pagination** | Full-featured pagination with page-size control and jump-to-page |
 | **ProgressBar** | Animated progress indicator |
 | **Radio** | Radio button group |
 | **Select** | Native-like select with custom styling |
@@ -74,6 +75,8 @@
 | **Tooltip** | Hover tooltip with positioning |
 
 ## 🚀 Getting Started
+
+### Installation
 
 ```bash
 npm install lumina-components
@@ -95,8 +98,9 @@ function App() {
 
 ### Import styles
 
+Import the stylesheet once at your app's entry point:
+
 ```tsx
-// At your app's entry point
 import "lumina-components/dist/style.css";
 ```
 
@@ -109,7 +113,8 @@ npm run storybook
 ```
 
 This starts Storybook on `http://localhost:6006` with:
-- Live component playground
+
+- A live component playground
 - Accessibility reports via `@storybook/addon-a11y`
 - Auto-generated docs via `@storybook/addon-docs`
 
@@ -131,17 +136,17 @@ npm install
 ### Available scripts
 
 | Script | Description |
-|--------|-------------|
-| `npm run dev` | Start Vite dev server |
+|---|---|
+| `npm run dev` | Start the Vite dev server |
 | `npm run build` | Build for production (TypeScript + Vite) |
 | `npm run lint` | Run ESLint across the codebase |
-| `npm run preview` | Preview production build |
+| `npm run preview` | Preview the production build |
 | `npm run storybook` | Start Storybook on port 6006 |
-| `npm run build-storybook` | Build static Storybook site |
-| `npm test` | Run tests (Vitest) |
+| `npm run build-storybook` | Build a static Storybook site |
+| `npm test` | Run tests with Vitest |
 | `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Run tests with coverage report |
-| `npm run test:ui` | Run tests with Vitest UI dashboard |
+| `npm run test:coverage` | Run tests with a coverage report |
+| `npm run test:ui` | Run tests with the Vitest UI dashboard |
 
 ### Project structure
 
@@ -157,10 +162,10 @@ lumina-components/
 │   │   │   └── index.ts
 │   │   ├── modal/
 │   │   ├── pagination/
-│   │   └── ... (26 components)
+│   │   └── ...               # 26 components total
 │   ├── App.tsx
-│   └── index.ts             # Library entry point (barrel exports)
-├── .storybook/              # Storybook configuration
+│   └── index.ts              # Library entry point (barrel exports)
+├── .storybook/                # Storybook configuration
 ├── vite.config.ts
 └── tsconfig.json
 ```
@@ -169,12 +174,12 @@ lumina-components/
 
 Each component follows a consistent structure:
 
-1. Create a folder under `src/components/<name>/
-2. Add the component implementation (`<name>.tsx`)
+1. Create a folder under `src/components/<name>/`
+2. Add the implementation (`<name>.tsx`)
 3. Add styles (`<name>.module.scss`)
 4. Write tests (`<name>.test.tsx`)
 5. Create stories (`<name>.stories.tsx`)
-6. Export from `index.ts`
+6. Export from the component's `index.ts`
 7. Re-export from `src/index.ts`
 
 ## 🧪 Testing
@@ -195,16 +200,17 @@ npm run test:watch
 npm run test:ui
 ```
 
-Each component includes tests for:
+Each component includes tests covering:
+
 - Basic rendering and functionality
 - Controlled and uncontrolled modes
 - Keyboard navigation and ARIA attributes
 - Edge cases (empty states, disabled states, etc.)
-- Browser compatibility (via Playwright)
+- Cross-browser compatibility (via Playwright)
 
 ## 🎨 Styling
 
-Components use **SCSS Modules** with **class-variance-authority** (CVA) for variant management:
+Components use **SCSS Modules** together with **class-variance-authority (CVA)** for variant management:
 
 ```tsx
 const buttonVariants = cva(styles.button, {
@@ -215,7 +221,7 @@ const buttonVariants = cva(styles.button, {
 });
 ```
 
-Override styles with:
+Override styles as needed:
 
 ```tsx
 <Button className="my-custom-class" style={{ backgroundColor: "red" }} />
@@ -224,16 +230,19 @@ Override styles with:
 ## ♿ Accessibility
 
 All components follow WAI-ARIA guidelines:
+
 - Proper `role`, `aria-*`, and semantic HTML
 - Full keyboard navigation (Tab, Arrow keys, Enter, Escape, Space)
 - Focus management for modals, drawers, and dropdowns
 - Screen reader announcements for dynamic content
 
-## 📋 Component naming conventions
+## 📋 Naming convention
 
-| Package | Style |
-|---------|-------|
-| **lumina-components** | `<Button variant="primary" />` |
+Components are exported in PascalCase and used with camelCase props, for example:
+
+```tsx
+<Button variant="primary" />
+```
 
 ## 🤝 Contributing
 
@@ -247,7 +256,7 @@ Contributions are welcome! Please see our [contributing guidelines](CONTRIBUTING
 
 ## 📄 License
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
 
 ---
 
