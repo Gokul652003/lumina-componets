@@ -66,6 +66,7 @@
 
 .outline {
   background: transparent;
+  color: var(--button-outline-text);
   border: 1px solid var(--button-outline-border);
 
   &:hover:not(:disabled) {
@@ -80,6 +81,7 @@
 
 .ghost {
   background: transparent;
+  color: var(--button-ghost-text);
 
   &:hover:not(:disabled) {
     background: var(--button-ghost-hover);

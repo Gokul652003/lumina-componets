@@ -75,9 +75,13 @@
   --button-outline-border: var(--surface-border);
   --button-outline-hover: var(--surface-bg-subtle);
   --button-outline-focus: var(--surface-border);
+  --button-secondary-text: var(--text-primary);
+
 
   --button-ghost-hover: var(--surface-bg-muted);
   --button-ghost-focus: var(--text-muted);
+  --button-secondary-text: var(--text-primary);
+
 
   --button-danger-bg: var(--color-red-500);
   --button-danger-hover: var(--color-red-600);
