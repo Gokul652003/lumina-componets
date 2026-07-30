@@ -1,0 +1,153 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  width: 100%;
+}
+
+.label {
+  font-weight: 500;
+  color: var(--textbox-label);
+}
+
+.helper {
+  font-size: 13px;
+  color: var(--textbox-helper);
+}
+
+.errorText {
+  font-size: 13px;
+  color: var(--textbox-error-text);
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--textbox-border);
+  background: var(--textbox-bg);
+  border-radius: var(--textbox-radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  box-sizing: border-box;
+
+  &:hover {
+    border-color: var(--textbox-border-focus);
+  }
+
+  &.triggerOpen {
+    border-color: var(--textbox-border-focus);
+    box-shadow: 0 0 0 3px var(--textbox-shadow);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--textbox-border-focus);
+    outline-offset: 2px;
+  }
+
+  .disabled & {
+    background: var(--textbox-bg-disabled);
+    border-color: var(--textbox-border-disabled);
+    cursor: not-allowed;
+
+    .value {
+      color: var(--textbox-text-disabled);
+    }
+  }
+
+  .error & {
+    border-color: var(--textbox-border-error) !important;
+
+    &.triggerOpen {
+      box-shadow: 0 0 0 3px var(--textbox-shadow-error) !important;
+    }
+  }
+}
+
+.calIcon {
+  flex-shrink: 0;
+  color: var(--datepicker-icon);
+}
+
+.value {
+  flex: 1;
+  color: var(--textbox-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.placeholder {
+    color: var(--textbox-placeholder);
+  }
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--datepicker-icon);
+  padding: 2px;
+  border-radius: 4px;
+  transition: all 0.15s;
+
+  &:hover {
+    color: var(--color-slate-900);
+    background: var(--color-slate-100);
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--datepicker-icon);
+  transition: transform 0.2s;
+
+  .triggerOpen & {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 100;
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 16px;
+}
+
+/* Sizes */
+.sm {
+  .label { font-size: 13px; }
+  .trigger { padding: 6px 10px; font-size: 14px; min-height: 32px; border-radius: 6px; }
+  .calIcon { width: 14px; height: 14px; }
+  .clearBtn svg { width: 12px; height: 12px; }
+  .chevron { width: 12px; height: 12px; }
+  .dropdown { padding: 10px; border-radius: 10px; }
+}
+
+.md {
+  .label { font-size: 14px; }
+  .trigger { padding: 8px 12px; font-size: 15px; min-height: 40px; }
+  .calIcon { width: 16px; height: 16px; }
+  .clearBtn svg { width: 14px; height: 14px; }
+  .chevron { width: 14px; height: 14px; }
+  .dropdown { padding: 16px; }
+}
+
+.lg {
+  .label { font-size: 15px; }
+  .trigger { padding: 10px 14px; font-size: 16px; min-height: 48px; }
+  .calIcon { width: 18px; height: 18px; }
+  .clearBtn svg { width: 16px; height: 16px; }
+  .chevron { width: 16px; height: 16px; }
+  .dropdown { padding: 18px; border-radius: 16px; }
+}

@@ -1,0 +1,32 @@
+.skeleton {
+  display: block;
+  background: var(--skeleton-bg);
+  border-radius: var(--skeleton-radius);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  width: var(--skeleton-width, 100%);
+  height: var(--skeleton-height, 16px);
+}
+
+.text {
+  /* inherits all from .skeleton */
+}
+
+.circular {
+  border-radius: 50%;
+}
+
+.rectangular {
+  border-radius: var(--skeleton-radius-rect, 4px);
+}
+
+@keyframes skeleton-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}

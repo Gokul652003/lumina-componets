@@ -1,0 +1,168 @@
+.checkboxWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.checkboxInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.checkboxControl {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 2px solid var(--checkbox-border);
+  background: white;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--checkbox-accent);
+  }
+
+  .checkIcon,
+  .indeterminateIcon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.2s ease;
+  }
+
+  .checkIcon {
+    width: 100%;
+    height: 100%;
+    color: white;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .indeterminateIcon {
+    background: white;
+    border-radius: 1px;
+  }
+
+  .checkboxInput:checked + & {
+    border-color: var(--checkbox-accent);
+    background: var(--checkbox-accent);
+
+    .checkIcon {
+      opacity: 1;
+    }
+  }
+
+  .checkboxInput:indeterminate + & {
+    border-color: var(--checkbox-accent);
+    background: var(--checkbox-accent);
+
+    .indeterminateIcon {
+      opacity: 1;
+    }
+  }
+
+  .checkboxInput:focus-visible + & {
+    outline: 2px solid var(--checkbox-accent);
+    outline-offset: 2px;
+  }
+
+  .checkboxInput:disabled + & {
+    border-color: var(--checkbox-disabled);
+
+    &.checked {
+      background: var(--checkbox-disabled);
+      border-color: var(--checkbox-disabled);
+    }
+  }
+
+  &.error {
+    border-color: var(--checkbox-error) !important;
+
+    .checkboxInput:checked + & {
+      background: var(--checkbox-error) !important;
+      border-color: var(--checkbox-error) !important;
+    }
+  }
+}
+
+.label {
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+
+  .disabled & {
+    cursor: not-allowed;
+  }
+}
+
+/* Sizes */
+.sm {
+  .checkboxControl {
+    width: 14px;
+    height: 14px;
+
+    .indeterminateIcon {
+      width: 8px;
+      height: 2px;
+    }
+  }
+
+  .label {
+    font-size: 13px;
+  }
+}
+
+.md {
+  .checkboxControl {
+    width: 16px;
+    height: 16px;
+
+    .indeterminateIcon {
+      width: 10px;
+      height: 2px;
+    }
+  }
+
+  .label {
+    font-size: 14px;
+  }
+}
+
+.lg {
+  .checkboxControl {
+    width: 20px;
+    height: 20px;
+
+    .indeterminateIcon {
+      width: 12px;
+      height: 3px;
+    }
+  }
+
+  .label {
+    font-size: 16px;
+  }
+}

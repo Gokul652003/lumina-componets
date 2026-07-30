@@ -1,0 +1,243 @@
+/* == Timeline Container == */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 8px 0;
+}
+
+/* == Default Variant (left-aligned) == */
+.default {
+  .item {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 0;
+
+    &:last-child .line {
+      display: none;
+    }
+  }
+}
+
+/* == Alternating Variant == */
+.alternating {
+  .item {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 0;
+
+    &:nth-child(even) {
+      flex-direction: row-reverse;
+
+      .content {
+        text-align: right;
+        align-items: flex-end;
+      }
+
+      .header {
+        flex-direction: row-reverse;
+      }
+
+      .dotCol {
+        align-items: center;
+      }
+    }
+
+    &:last-child .line {
+      display: none;
+    }
+  }
+}
+
+/* == Simple Variant == */
+.simple {
+  .item {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 0;
+
+    &:last-child .line {
+      display: none;
+    }
+  }
+
+  .dotCol {
+    align-items: flex-start;
+    padding-top: 6px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-width: 2px;
+  }
+
+  .title {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .time {
+    font-size: 12px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+}
+
+/* == Item == */
+.item {
+  position: relative;
+}
+
+/* == Dot Column == */
+.dotCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+}
+
+/* == Dot == */
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+  margin-top: 6px;
+}
+
+.dotFilled {
+  border: 3px solid var(--color-slate-300);
+  background: var(--color-slate-300);
+
+  &.statusCompleted {
+    border-color: var(--color-slate-400);
+    background: var(--color-slate-400);
+  }
+
+  &.statusActive {
+    border-color: var(--color-blue-500);
+    background: var(--color-blue-500);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+  }
+
+  &.statusPending {
+    border-color: var(--color-slate-200);
+    background: var(--color-slate-200);
+  }
+}
+
+.dotOutlined {
+  border: 3px solid var(--color-slate-300);
+  background: white;
+
+  &.statusCompleted {
+    border-color: var(--color-slate-400);
+    background: white;
+  }
+
+  &.statusActive {
+    border-color: var(--color-blue-500);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+  }
+
+  &.statusPending {
+    border-color: var(--color-slate-200);
+    background: white;
+  }
+}
+
+.icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: inherit;
+}
+
+/* == Line == */
+.line {
+  flex: 1;
+  width: 0;
+  border-left: 2px solid var(--color-slate-200);
+  margin: 4px 0;
+  min-height: 16px;
+}
+
+.solid {
+  border-left-style: solid;
+}
+
+.dashed {
+  border-left-style: dashed;
+}
+
+/* == Content == */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  padding-bottom: 24px;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-slate-900);
+  line-height: 1.4;
+}
+
+.time {
+  font-size: 13px;
+  color: var(--color-slate-400);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--color-slate-600);
+  line-height: 1.6;
+}
+
+.body {
+  margin-top: 8px;
+}
+
+/* == Alternating responsive == */
+@media (max-width: 640px) {
+  .alternating {
+    .item:nth-child(even) {
+      flex-direction: row;
+
+      .content {
+        text-align: left;
+        align-items: flex-start;
+      }
+
+      .header {
+        flex-direction: row;
+      }
+    }
+  }
+}

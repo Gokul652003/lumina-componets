@@ -1,0 +1,283 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-weight: 500;
+  color: var(--textbox-label);
+
+  .required &::after {
+    content: " *";
+    color: var(--color-red-500);
+  }
+}
+
+.helper {
+  font-size: 13px;
+  color: var(--textbox-helper);
+}
+
+.errorText {
+  font-size: 13px;
+  color: var(--textbox-error-text);
+}
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Icons */
+.leftIcon,
+.rightIcon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-slate-400);
+  pointer-events: none;
+}
+
+/* Clickable icon */
+.clickable {
+  pointer-events: auto !important;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--color-slate-400);
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--color-slate-600);
+  }
+}
+
+/* Clear & password toggle buttons */
+.actionBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-slate-400);
+  padding: 0;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--color-slate-600);
+  }
+}
+
+/* Input & textarea base styles */
+.input {
+  width: 100%;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  color: var(--textbox-text);
+
+  &::placeholder {
+    color: var(--textbox-placeholder);
+  }
+
+  &:disabled {
+    background: var(--textbox-bg-disabled);
+    color: var(--textbox-text-disabled);
+    cursor: not-allowed;
+  }
+
+  &.error {
+    border-color: var(--textbox-border-error) !important;
+
+    &:focus {
+      box-shadow: 0 0 0 3px var(--textbox-shadow-error) !important;
+    }
+  }
+
+}
+
+/* Variants */
+.outlined {
+  .input {
+    border: 1px solid var(--textbox-border);
+    background: var(--textbox-bg);
+    border-radius: var(--textbox-radius);
+
+    &:focus {
+      border-color: var(--textbox-border-focus);
+      box-shadow: 0 0 0 3px var(--textbox-shadow);
+    }
+
+    &:disabled {
+      border-color: var(--textbox-border-disabled);
+    }
+  }
+}
+
+.filled {
+  .input {
+    border: 1px solid transparent;
+    background: var(--textbox-bg-filled);
+    border-radius: var(--textbox-radius);
+
+    &:focus {
+      border-color: var(--textbox-border-focus);
+      background: var(--textbox-bg);
+      box-shadow: 0 0 0 3px var(--textbox-shadow);
+    }
+
+    &:disabled {
+      background: var(--textbox-bg-disabled);
+    }
+  }
+}
+
+.flushed {
+  .input {
+    border: none;
+    border-bottom: 1px solid var(--textbox-border);
+    background: transparent;
+    border-radius: 0;
+
+    &:focus {
+      border-bottom-color: var(--textbox-border-focus);
+      box-shadow: 0 2px 0 0 var(--textbox-border-focus);
+    }
+
+    &:disabled {
+      border-bottom-color: var(--textbox-border-disabled);
+    }
+  }
+}
+
+/* Textarea specific */
+.textarea {
+  resize: vertical;
+  min-height: var(--textarea-min-height);
+  line-height: 1.5;
+}
+
+.charCount {
+  text-align: right;
+  font-size: 12px;
+  color: var(--textbox-helper);
+
+  &.charCountError {
+    color: var(--textbox-error-text);
+  }
+}
+
+/* Sizes */
+.sm {
+  .label {
+    font-size: 13px;
+  }
+
+  .input {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  .leftIcon {
+    left: 10px;
+    font-size: 14px;
+  }
+
+  .rightIcon {
+    right: 10px;
+    font-size: 14px;
+  }
+
+  .actionBtn {
+    right: 8px;
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+  }
+
+  --textbox-icon-offset: 32px;
+  --textbox-icon-offset-action: 32px;
+}
+
+.md {
+  .label {
+    font-size: 14px;
+  }
+
+  .input {
+    font-size: 15px;
+    padding: 8px 14px;
+  }
+
+  .leftIcon {
+    left: 12px;
+    font-size: 16px;
+  }
+
+  .rightIcon {
+    right: 12px;
+    font-size: 16px;
+  }
+
+  .actionBtn {
+    right: 10px;
+    font-size: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  --textbox-icon-offset: 38px;
+  --textbox-icon-offset-action: 38px;
+}
+
+.lg {
+  .label {
+    font-size: 15px;
+  }
+
+  .input {
+    font-size: 16px;
+    padding: 10px 16px;
+  }
+
+  .leftIcon {
+    left: 14px;
+    font-size: 18px;
+  }
+
+  .rightIcon {
+    right: 14px;
+    font-size: 18px;
+  }
+
+  .actionBtn {
+    right: 12px;
+    font-size: 18px;
+    width: 24px;
+    height: 24px;
+  }
+
+  --textbox-icon-offset: 42px;
+  --textbox-icon-offset-action: 42px;
+}
+
+.wrapper .input {
+  &.hasLeftIcon {
+    padding-left: var(--textbox-icon-offset);
+  }
+
+  &.hasRightIcon {
+    padding-right: var(--textbox-icon-offset-action);
+  }
+}

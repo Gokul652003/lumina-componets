@@ -1,0 +1,163 @@
+.radioWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.radioInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.radioControl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--radio-border);
+  background: var(--radio-bg);
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--radio-accent);
+  }
+
+  &::after {
+    content: "";
+    border-radius: 50%;
+    background: var(--radio-accent);
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2s ease;
+  }
+
+  .radioInput:checked + & {
+    border-color: var(--radio-accent);
+
+    &::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .radioInput:focus-visible + & {
+    outline: 2px solid var(--radio-accent);
+    outline-offset: 2px;
+  }
+
+  .radioInput:disabled + & {
+    border-color: var(--radio-disabled);
+
+    &::after {
+      background: var(--radio-disabled);
+    }
+  }
+}
+
+.label {
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+
+  .disabled & {
+    cursor: not-allowed;
+  }
+}
+
+.error {
+  border-color: var(--radio-error) !important;
+
+  .radioInput:checked + & {
+    border-color: var(--radio-error) !important;
+  }
+
+  &::after {
+    background: var(--radio-error) !important;
+  }
+}
+
+/* Sizes */
+.sm {
+  .radioControl {
+    width: 16px;
+    height: 16px;
+
+    &::after {
+      width: 9px;
+      height: 9px;
+    }
+  }
+
+  .label {
+    font-size: 14px;
+  }
+}
+
+.md {
+  .radioControl {
+    width: 20px;
+    height: 20px;
+
+    &::after {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .label {
+    font-size: 16px;
+  }
+}
+
+.lg {
+  .radioControl {
+    width: 24px;
+    height: 24px;
+
+    &::after {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .label {
+    font-size: 18px;
+  }
+}
+
+/* RadioGroup */
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  padding: 0;
+  margin: 0;
+
+  &.horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+.groupLabel {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: var(--color-slate-900);
+}

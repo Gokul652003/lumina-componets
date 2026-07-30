@@ -1,0 +1,129 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1;
+
+  &.rounded {
+    border-radius: 9999px;
+  }
+
+  &.square {
+    border-radius: 4px;
+  }
+
+  &.outline {
+    background: transparent !important;
+    border: 1px solid currentColor;
+  }
+}
+
+.removeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  line-height: 1;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.dot {
+  display: inline-block;
+  border-radius: 50%;
+  padding: 0;
+  line-height: 0;
+}
+
+/* Variants */
+.primary {
+  background: var(--badge-primary-bg);
+  color: var(--badge-primary-text);
+}
+
+.secondary {
+  background: var(--badge-secondary-bg);
+  color: var(--badge-secondary-text);
+}
+
+.success {
+  background: var(--badge-success-bg);
+  color: var(--badge-success-text);
+}
+
+.warning {
+  background: var(--badge-warning-bg);
+  color: var(--badge-warning-text);
+}
+
+.danger {
+  background: var(--badge-danger-bg);
+  color: var(--badge-danger-text);
+}
+
+.info {
+  background: var(--badge-info-bg);
+  color: var(--badge-info-text);
+}
+
+/* Sizes */
+.sm {
+  font-size: 11px;
+  padding: 2px 6px;
+
+  &.dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+  }
+
+  .removeBtn {
+    font-size: 11px;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.md {
+  font-size: 12px;
+  padding: 4px 10px;
+
+  &.dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+  }
+
+  .removeBtn {
+    font-size: 12px;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.lg {
+  font-size: 14px;
+  padding: 6px 14px;
+
+  &.dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+  }
+
+  .removeBtn {
+    font-size: 14px;
+    width: 16px;
+    height: 16px;
+  }
+}

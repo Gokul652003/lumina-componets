@@ -1,0 +1,98 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1000;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Placement */
+.top {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+
+  &.visible {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.bottom {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+
+  &.visible {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.left {
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+
+  &.visible {
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.right {
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+
+  &.visible {
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Arrow */
+.arrow {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--tooltip-bg);
+
+  .top & {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    margin-top: -3px;
+  }
+
+  .bottom & {
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    margin-bottom: -3px;
+  }
+
+  .left & {
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    margin-left: -3px;
+  }
+
+  .right & {
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    margin-right: -3px;
+  }
+}

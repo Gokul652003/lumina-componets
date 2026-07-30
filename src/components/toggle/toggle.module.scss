@@ -1,0 +1,139 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.track {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 999px;
+  transition: background 0.25s ease;
+  background: var(--toggle-bg);
+
+  .wrapper:hover & {
+    background: var(--toggle-bg-hover);
+  }
+
+  .input:checked + & {
+    background: var(--toggle-accent);
+
+    .wrapper:hover & {
+      background: var(--toggle-accent-hover);
+    }
+  }
+
+  .input:focus-visible + & {
+    outline: 2px solid var(--toggle-accent);
+    outline-offset: 3px;
+  }
+
+  &.error {
+    background: var(--toggle-error) !important;
+  }
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: var(--toggle-thumb-offset);
+  border-radius: 50%;
+  background: var(--toggle-thumb);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: left 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+
+  .input:checked + .track & {
+    left: calc(100% - var(--toggle-thumb-size) - var(--toggle-thumb-offset));
+  }
+}
+
+.label {
+  font-weight: 400;
+  line-height: 1.4;
+  user-select: none;
+  color: var(--toggle-label);
+
+  .disabled & {
+    color: var(--toggle-label-disabled);
+  }
+}
+
+.labelLeft {
+  flex-direction: row-reverse;
+}
+
+/* Sizes */
+.sm {
+  --toggle-thumb-size: 14px;
+  --toggle-thumb-offset: 2px;
+
+  .track {
+    width: 32px;
+    height: 18px;
+  }
+
+  .thumb {
+    width: var(--toggle-thumb-size);
+    height: var(--toggle-thumb-size);
+  }
+
+  .label {
+    font-size: 13px;
+  }
+}
+
+.md {
+  --toggle-thumb-size: 20px;
+  --toggle-thumb-offset: 2px;
+
+  .track {
+    width: 44px;
+    height: 24px;
+  }
+
+  .thumb {
+    width: var(--toggle-thumb-size);
+    height: var(--toggle-thumb-size);
+  }
+
+  .label {
+    font-size: 14px;
+  }
+}
+
+.lg {
+  --toggle-thumb-size: 26px;
+  --toggle-thumb-offset: 2px;
+
+  .track {
+    width: 56px;
+    height: 30px;
+  }
+
+  .thumb {
+    width: var(--toggle-thumb-size);
+    height: var(--toggle-thumb-size);
+  }
+
+  .label {
+    font-size: 16px;
+  }
+}
