@@ -76,6 +76,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npm publish --access public
+      - name: Check if version needs publishing
+        id: check
+        run: |
+          PUBLISHED=$(npm view lumina-components version 2>/dev/null || echo "none")
+          LOCAL=$(node -p "require('./package.json').version")
+          echo "published=$PUBLISHED"
+          echo "local=$LOCAL"
+          if [ "$PUBLISHED" = "$LOCAL" ]; then
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+      - name: Publish to npm
+        if: steps.check.outputs.skip == 'false'
+        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
