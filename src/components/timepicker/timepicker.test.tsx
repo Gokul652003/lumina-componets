@@ -7,10 +7,6 @@ function tick(ms = 50) {
   return new Promise(r => setTimeout(r, ms));
 }
 
-const currentHour = new Date().getHours();
-const displayHour = ((currentHour + 11) % 12) + 1;
-const ampm = currentHour < 12 ? "AM" : "PM";
-
 describe("render & structure", () => {
   test("renders trigger with placeholder", async () => {
     const { container } = await render(<TimePicker placeholder="Pick time" />);

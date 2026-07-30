@@ -39,7 +39,6 @@ describe("variants", () => {
   test("dots variant renders three dot children", async () => {
     const screen = await render(<Spinner variant="dots" data-testid="spinner" />);
     const el = await screen.getByTestId("spinner").element();
-    const dots = el.querySelectorAll(`.${el.className.split(" ").find(c => c.includes("dot")) || "dot"}`);
     // CSS modules transform class names, check by tag/structure instead
     const dotElements = el.querySelectorAll("span:not(.sr-only)");
     expect(dotElements.length).toBe(3);

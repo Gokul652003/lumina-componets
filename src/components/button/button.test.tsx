@@ -1,6 +1,6 @@
 import { expect, test, describe } from "vitest";
 import { render } from "vitest-browser-react";
-import { page, userEvent } from "vitest/browser";
+
 import axe from "axe-core";
 import { Button } from "./button";
 

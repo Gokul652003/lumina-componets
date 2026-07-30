@@ -86,7 +86,13 @@ export default defineConfig({
               'src/**/index.ts',
               'src/main.tsx',
               'src/App.tsx'
-            ]
+            ],
+            thresholds: {
+              lines: 80,
+              functions: 80,
+              branches: 80,
+              statements: 80,
+            }
           }
         }
       }

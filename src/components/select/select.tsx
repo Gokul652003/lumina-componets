@@ -110,7 +110,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
 
     const renderOptions = () => {
       if (!options) return null;
-      return options.map((item, _idx) => {
+      return options.map((item) => {
         if (isOptionGroup(item)) {
           return (
             <optgroup key={item.label} label={item.label}>

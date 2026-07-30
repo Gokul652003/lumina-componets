@@ -189,12 +189,11 @@ describe("type multiple", () => {
 
 describe("controlled mode", () => {
   test("value prop controls open state", async () => {
-    let currentValue: string | string[] = "";
     const screen = await renderAccordion(
       <Accordion
         type="single"
         value="1"
-        onChange={(v) => { currentValue = v; }}
+        onChange={() => {}}
       >
         <AccordionItem value="1">
           <AccordionTrigger data-testid="t1">T1</AccordionTrigger>

@@ -7,10 +7,6 @@ function tick(ms = 50) {
   return new Promise(r => setTimeout(r, ms));
 }
 
-function raf() {
-  return new Promise(r => requestAnimationFrame(r));
-}
-
 const today = new Date();
 const thisYear = today.getFullYear();
 const thisMonth = today.getMonth();
@@ -63,7 +59,6 @@ describe("render & structure", () => {
 describe("view modes", () => {
   test("renders week view", async () => {
     const { container } = await render(<Calendar defaultView="week" events={sampleEvents} />);
-    const text = container.textContent!;
     expect(container.querySelector('[class*="weekView"]')).not.toBeNull();
   });
 
@@ -157,7 +152,7 @@ describe("date selection", () => {
   });
 
   test("clicking selected day deselects (calls onChange(undefined))", async () => {
-    let val: Date | undefined = new Date(thisYear, thisMonth, 15);
+    const val: Date | undefined = new Date(thisYear, thisMonth, 15);
     let result: Date | Date[] | undefined = val;
     const { container } = await render(
       <Calendar value={val} onChange={(d) => { result = d; }} />

@@ -91,7 +91,7 @@ describe("indeterminate", () => {
   });
 
   test("no aria-valuenow when value is null", async () => {
-    const { container } = await render(<ProgressBar value={null as any} />);
+    const { container } = await render(<ProgressBar value={null as unknown as number | undefined} />);
     const track = container.querySelector('[role="progressbar"]')!;
     expect(track.getAttribute("aria-valuenow")).toBeNull();
   });

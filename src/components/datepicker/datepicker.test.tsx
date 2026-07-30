@@ -128,9 +128,8 @@ describe("date selection", () => {
   });
 
   test("selecting date closes dropdown", async () => {
-    let selected: Date | undefined;
     const { container } = await render(
-      <DatePicker onChange={(d) => { selected = d; }} />
+      <DatePicker onChange={() => {}} />
     );
     const trigger = container.querySelector('[tabindex]')! as HTMLElement;
     trigger.click();

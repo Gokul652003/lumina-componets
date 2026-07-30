@@ -5,10 +5,6 @@ import { TextBox, TextArea } from "./index";
 
 // ─── TextBox ───────────────────────────────────────────────────────
 
-function getContainer(container: HTMLElement) {
-  return container.querySelector("div")!.querySelector("div")!;
-}
-
 describe("TextBox render & structure", () => {
   test("renders wrapper div with input", async () => {
     const { container } = await render(<TextBox />);
