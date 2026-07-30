@@ -1,0 +1,58 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  ci:
+    name: CI - Lint, Test & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  cd:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    needs: ci
+    name: CD - Deploy Pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to VPS
+        run: |
+          echo "================================================"
+          echo "  Deploying to VPS..."
+          echo "================================================"
+          echo ""
+          echo "⚠️  VPS deployment is not integrated yet."
+          echo "   This step is a placeholder and will be"
+          echo "   implemented when the VPS server is ready."
+          echo ""
+          echo "   To integrate:"
+          echo "   1. Add server SSH keys as secrets"
+          echo "   2. Configure rsync/scp to copy dist/ to VPS"
+          echo "   3. Add post-deploy hooks (restart services)"
+          echo ""
+          echo "================================================"
+          echo "  ✅ CD Pipeline Completed Successfully!"
+          echo "================================================"
