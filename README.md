@@ -123,7 +123,7 @@ This starts Storybook on `http://localhost:6006` with:
 ### Setup
 
 ```bash
-git clone https://github.com/your-org/lumina-components.git
+git clone https://github.com/Gokul652003/lumina-componets.git
 cd lumina-components
 npm install
 ```
