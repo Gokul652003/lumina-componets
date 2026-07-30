@@ -1,182 +1,276 @@
 :root {
-  /* Common Color Palette */
+  /* ============================================
+     1. PRIMITIVE PALETTE
+     Raw colors — these values do NOT change between themes.
+     "blue-500" is the same hex in light or dark mode.
+  ============================================ */
   --color-blue-500: #3B82F6;
   --color-blue-600: #2563EB;
+  --color-blue-400: #60A5FA; /* added: lighter accent for dark surfaces */
+
+  --color-slate-50: #F8FAFC;
   --color-slate-100: #F1F5F9;
   --color-slate-200: #E2E8F0;
-  --color-slate-50: #F8FAFC;
+  --color-slate-300: #CBD5E1; /* was missing, used by datepicker/calendar */
   --color-slate-400: #94A3B8;
   --color-slate-500: #64748B;
   --color-slate-600: #475569;
+  --color-slate-700: #334155; /* added: dark-mode surfaces */
+  --color-slate-800: #1E293B; /* added: dark-mode surfaces */
   --color-slate-900: #0F172A;
+
   --color-red-500: #EF4444;
   --color-red-600: #DC2626;
+  --color-green-500: #22C55E;
+  --color-yellow-500: #EAB308;
   --color-white: #FFFFFF;
 
-  /* Button Component Mapping */
-  /* Primary */
-  --button-primary-bg: var(--color-blue-500);
-  --button-primary-hover: var(--color-blue-600);
-  --button-primary-focus: var(--color-blue-500);
+  /* Status/toast tints — now proper palette entries instead of inline hex */
+  --color-blue-tint-bg: #EFF6FF;
+  --color-blue-tint-text: #1E40AF;
+  --color-green-tint-bg: #F0FDF4;
+  --color-green-tint-text: #166534;
+  --color-yellow-tint-bg: #FEFCE8;
+  --color-yellow-tint-text: #854D0E;
+  --color-red-tint-bg: #FEF2F2;
+  --color-red-tint-text: #991B1B;
 
-  /* Secondary */
-  --button-secondary-bg: var(--color-slate-100);
-  --button-secondary-hover: var(--color-slate-200);
-  --button-secondary-focus: var(--color-slate-100);
-  --button-secondary-border: var(--color-slate-200);
-  --button-secondary-text: var(--color-slate-900);
+  /* ============================================
+     2. SEMANTIC ALIASES
+     These are the tokens that FLIP between light/dark.
+     Components below reference these, not raw colors.
+  ============================================ */
+  --surface-bg: var(--color-white);
+  --surface-bg-subtle: var(--color-slate-50);
+  --surface-bg-muted: var(--color-slate-100);
+  --surface-border: var(--color-slate-200);
+  --surface-border-strong: var(--color-slate-300);
 
-  /* Outline */
-  --button-outline-border: var(--color-slate-200);
-  --button-outline-hover: var(--color-slate-50);
-  --button-outline-focus: var(--color-slate-200);
+  --text-primary: var(--color-slate-900);
+  --text-secondary: var(--color-slate-600);
+  --text-muted: var(--color-slate-400);
+  --text-on-accent: var(--color-white);
 
-  /* Ghost */
-  --button-ghost-hover: var(--color-slate-100);
-  --button-ghost-focus: var(--color-slate-400);
+  --accent: var(--color-blue-500);
+  --accent-hover: var(--color-blue-600);
 
-  /* Danger */
+  /* ============================================
+     3. COMPONENT MAPPING
+     Reference semantic aliases (layer 2) wherever a color
+     needs to change per-theme. Reference primitives (layer 1)
+     directly only for things that never flip (e.g. danger red).
+  ============================================ */
+
+  /* Button */
+  --button-primary-bg: var(--accent);
+  --button-primary-hover: var(--accent-hover);
+  --button-primary-focus: var(--accent);
+
+  --button-secondary-bg: var(--surface-bg-muted);
+  --button-secondary-hover: var(--surface-border);
+  --button-secondary-focus: var(--surface-bg-muted);
+  --button-secondary-border: var(--surface-border);
+  --button-secondary-text: var(--text-primary);
+
+  --button-outline-border: var(--surface-border);
+  --button-outline-hover: var(--surface-bg-subtle);
+  --button-outline-focus: var(--surface-border);
+
+  --button-ghost-hover: var(--surface-bg-muted);
+  --button-ghost-focus: var(--text-muted);
+
   --button-danger-bg: var(--color-red-500);
   --button-danger-hover: var(--color-red-600);
   --button-danger-focus: var(--color-red-500);
 
-  /* Avatar Component Mapping */
-  --avatar-fallback-bg: var(--color-blue-500);
-  --avatar-status-online: #22C55E;
-  --avatar-status-offline: var(--color-slate-400);
-  --avatar-status-away: #EAB308;
+  /* Avatar */
+  --avatar-fallback-bg: var(--accent);
+  --avatar-status-online: var(--color-green-500);
+  --avatar-status-offline: var(--text-muted);
+  --avatar-status-away: var(--color-yellow-500);
   --avatar-status-busy: var(--color-red-500);
 
-  /* TextBox Component Mapping */
-  --textbox-border: var(--color-slate-200);
-  --textbox-border-focus: var(--color-blue-500);
+  /* TextBox */
+  --textbox-border: var(--surface-border);
+  --textbox-border-focus: var(--accent);
   --textbox-border-error: var(--color-red-500);
-  --textbox-border-disabled: var(--color-slate-200);
-  --textbox-bg: var(--color-white);
-  --textbox-bg-filled: var(--color-slate-100);
-  --textbox-bg-disabled: var(--color-slate-50);
-  --textbox-text: var(--color-slate-900);
-  --textbox-text-disabled: var(--color-slate-400);
-  --textbox-placeholder: var(--color-slate-400);
-  --textbox-label: var(--color-slate-900);
-  --textbox-helper: var(--color-slate-400);
+  --textbox-border-disabled: var(--surface-border);
+  --textbox-bg: var(--surface-bg);
+  --textbox-bg-filled: var(--surface-bg-muted);
+  --textbox-bg-disabled: var(--surface-bg-subtle);
+  --textbox-text: var(--text-primary);
+  --textbox-text-disabled: var(--text-muted);
+  --textbox-placeholder: var(--text-muted);
+  --textbox-label: var(--text-primary);
+  --textbox-helper: var(--text-muted);
   --textbox-error-text: var(--color-red-500);
   --textbox-shadow: rgba(59, 130, 246, 0.15);
   --textbox-shadow-error: rgba(239, 68, 68, 0.15);
   --textbox-radius: 8px;
   --textarea-min-height: 80px;
 
-  /* Radio Component Mapping */
-  --radio-accent: var(--color-blue-500);
-  --radio-border: var(--color-slate-400);
-  --radio-bg: var(--color-white);
-  --radio-disabled: var(--color-slate-200);
+  /* Radio */
+  --radio-accent: var(--accent);
+  --radio-border: var(--text-muted);
+  --radio-bg: var(--surface-bg);
+  --radio-disabled: var(--surface-border);
   --radio-error: var(--color-red-500);
-  --radio-hover: var(--color-blue-600);
-  --radio-label: var(--color-slate-900);
-  --radio-label-disabled: var(--color-slate-400);
+  --radio-hover: var(--accent-hover);
+  --radio-label: var(--text-primary);
+  --radio-label-disabled: var(--text-muted);
 
-  /* Badge Component Mapping */
-  --badge-primary-bg: var(--color-blue-500);
+  /* Badge */
+  --badge-primary-bg: var(--accent);
   --badge-primary-text: var(--color-white);
-  --badge-secondary-bg: var(--color-slate-100);
-  --badge-secondary-text: var(--color-slate-900);
-  --badge-success-bg: #22C55E;
+  --badge-secondary-bg: var(--surface-bg-muted);
+  --badge-secondary-text: var(--text-primary);
+  --badge-success-bg: var(--color-green-500);
   --badge-success-text: var(--color-white);
-  --badge-warning-bg: #EAB308;
+  --badge-warning-bg: var(--color-yellow-500);
   --badge-warning-text: var(--color-white);
   --badge-danger-bg: var(--color-red-500);
   --badge-danger-text: var(--color-white);
-  --badge-info-bg: #EFF6FF;
+  --badge-info-bg: var(--color-blue-tint-bg);
   --badge-info-text: var(--color-blue-600);
 
-  /* Toggle Component Mapping */
-  --toggle-accent: var(--color-blue-500);
-  --toggle-accent-hover: #2563EB;
-  --toggle-bg: var(--color-slate-200);
-  --toggle-bg-hover: var(--color-slate-400);
+  /* Toggle */
+  --toggle-accent: var(--accent);
+  --toggle-accent-hover: var(--accent-hover);
+  --toggle-bg: var(--surface-border);
+  --toggle-bg-hover: var(--text-muted);
   --toggle-thumb: var(--color-white);
-  --toggle-label: var(--color-slate-900);
-  --toggle-label-disabled: var(--color-slate-400);
+  --toggle-label: var(--text-primary);
+  --toggle-label-disabled: var(--text-muted);
   --toggle-error: var(--color-red-500);
 
-  /* Skeleton Component Mapping */
-  --skeleton-bg: var(--color-slate-200);
+  /* Skeleton */
+  --skeleton-bg: var(--surface-border);
   --skeleton-radius: 999px;
   --skeleton-radius-rect: 4px;
 
-  /* ProgressBar Component Mapping */
-  --progress-track: var(--color-slate-200);
-  --progress-fill: var(--color-blue-500);
-  --progress-label: var(--color-slate-900);
-  --progress-value: var(--color-slate-500);
+  /* ProgressBar */
+  --progress-track: var(--surface-border);
+  --progress-fill: var(--accent);
+  --progress-label: var(--text-primary);
+  --progress-value: var(--text-secondary);
   --progress-radius: 999px;
 
-  /* Tooltip Component Mapping */
+  /* Tooltip — intentionally inverted from surface, so it stays legible on both themes */
   --tooltip-bg: var(--color-slate-900);
   --tooltip-text: var(--color-white);
 
-  /* Accordion Component Mapping */
-  --accordion-border: var(--color-slate-200);
-  --accordion-trigger: var(--color-slate-900);
-  --accordion-trigger-hover: var(--color-blue-600);
-  --accordion-content: var(--color-slate-600);
-  --accordion-chevron: var(--color-slate-400);
-  --accordion-disabled: var(--color-slate-400);
-  --accordion-focus: var(--color-blue-500);
+  /* Accordion */
+  --accordion-border: var(--surface-border);
+  --accordion-trigger: var(--text-primary);
+  --accordion-trigger-hover: var(--accent-hover);
+  --accordion-content: var(--text-secondary);
+  --accordion-chevron: var(--text-muted);
+  --accordion-disabled: var(--text-muted);
+  --accordion-focus: var(--accent);
 
-  /* DatePicker Component Mapping */
-  --datepicker-accent: var(--color-blue-500);
+  /* DatePicker */
+  --datepicker-accent: var(--accent);
   --datepicker-selected-text: var(--color-white);
-  --datepicker-day: var(--color-slate-900);
-  --datepicker-weekday: var(--color-slate-400);
-  --datepicker-label: var(--color-slate-900);
-  --datepicker-nav: var(--color-slate-400);
-  --datepicker-outside: var(--color-slate-300);
-  --datepicker-disabled: var(--color-slate-300);
-  --datepicker-hover-bg: #F1F5F9;
-  --datepicker-today-bg: #EFF6FF;
-  --datepicker-icon: var(--color-slate-400);
+  --datepicker-day: var(--text-primary);
+  --datepicker-weekday: var(--text-muted);
+  --datepicker-label: var(--text-primary);
+  --datepicker-nav: var(--text-muted);
+  --datepicker-outside: var(--surface-border-strong);
+  --datepicker-disabled: var(--surface-border-strong);
+  --datepicker-hover-bg: var(--surface-bg-muted);
+  --datepicker-today-bg: var(--color-blue-tint-bg);
+  --datepicker-icon: var(--text-muted);
 
-  /* Calendar Component Mapping */
-  --calendar-accent: var(--color-blue-500);
+  /* Calendar */
+  --calendar-accent: var(--accent);
   --calendar-selected-text: var(--color-white);
-  --calendar-day: var(--color-slate-900);
-  --calendar-weekday: var(--color-slate-400);
-  --calendar-label: var(--color-slate-900);
-  --calendar-nav: var(--color-slate-400);
-  --calendar-outside: var(--color-slate-300);
-  --calendar-disabled: var(--color-slate-300);
-  --calendar-hover-bg: #F1F5F9;
-  --calendar-today-bg: #EFF6FF;
+  --calendar-day: var(--text-primary);
+  --calendar-weekday: var(--text-muted);
+  --calendar-label: var(--text-primary);
+  --calendar-nav: var(--text-muted);
+  --calendar-outside: var(--surface-border-strong);
+  --calendar-disabled: var(--surface-border-strong);
+  --calendar-hover-bg: var(--surface-bg-muted);
+  --calendar-today-bg: var(--color-blue-tint-bg);
 
-  /* TimePicker Component Mapping */
-  --timepicker-accent: var(--color-blue-500);
-  --timepicker-icon: var(--color-slate-400);
+  /* TimePicker */
+  --timepicker-accent: var(--accent);
+  --timepicker-icon: var(--text-muted);
 
-  /* Checkbox Component Mapping */
-  --checkbox-accent: var(--color-blue-500);
-  --checkbox-border: var(--color-slate-400);
-  --checkbox-bg: var(--color-white);
-  --checkbox-disabled: var(--color-slate-200);
+  /* Checkbox */
+  --checkbox-accent: var(--accent);
+  --checkbox-border: var(--text-muted);
+  --checkbox-bg: var(--surface-bg);
+  --checkbox-disabled: var(--surface-border);
   --checkbox-error: var(--color-red-500);
 
-  /* Breadcrumb Component Mapping */
-  --breadcrumb-accent: var(--color-blue-500);
+  /* Breadcrumb */
+  --breadcrumb-accent: var(--accent);
 
-  /* Toast Component Mapping */
-  --toast-info-bg: #EFF6FF;
-  --toast-info-text: #1E40AF;
-  --toast-info-border: var(--color-blue-500);
-  --toast-success-bg: #F0FDF4;
-  --toast-success-text: #166534;
-  --toast-success-border: #22C55E;
-  --toast-warning-bg: #FEFCE8;
-  --toast-warning-text: #854D0E;
-  --toast-warning-border: #EAB308;
-  --toast-danger-bg: #FEF2F2;
-  --toast-danger-text: #991B1B;
+  /* Toast */
+  --toast-info-bg: var(--color-blue-tint-bg);
+  --toast-info-text: var(--color-blue-tint-text);
+  --toast-info-border: var(--accent);
+  --toast-success-bg: var(--color-green-tint-bg);
+  --toast-success-text: var(--color-green-tint-text);
+  --toast-success-border: var(--color-green-500);
+  --toast-warning-bg: var(--color-yellow-tint-bg);
+  --toast-warning-text: var(--color-yellow-tint-text);
+  --toast-warning-border: var(--color-yellow-500);
+  --toast-danger-bg: var(--color-red-tint-bg);
+  --toast-danger-text: var(--color-red-tint-text);
   --toast-danger-border: var(--color-red-500);
+}
+
+/* ============================================
+   DARK THEME
+   Only the semantic aliases + a handful of tint colors
+   need overriding. Every component variable above
+   inherits automatically because it points at these.
+   Toggle with either a class/attribute or the media query.
+============================================ */
+[data-theme="dark"],
+.dark {
+  --surface-bg: var(--color-slate-900);
+  --surface-bg-subtle: var(--color-slate-800);
+  --surface-bg-muted: var(--color-slate-700);
+  --surface-border: var(--color-slate-700);
+  --surface-border-strong: var(--color-slate-600);
+
+  --text-primary: var(--color-slate-50);
+  --text-secondary: var(--color-slate-300);
+  --text-muted: var(--color-slate-400);
+  --text-on-accent: var(--color-white);
+
+  /* Slightly lighter blue reads better on dark backgrounds (contrast) */
+  --accent: var(--color-blue-400);
+  --accent-hover: var(--color-blue-500);
+
+  /* Tooltip flips relative to surface, so re-declare explicitly */
+  --tooltip-bg: var(--color-slate-100);
+  --tooltip-text: var(--color-slate-900);
+
+  /* Toast/status tint backgrounds get muted, low-opacity dark equivalents
+     instead of the pastel light-mode versions */
+  --color-blue-tint-bg: rgba(59, 130, 246, 0.15);
+  --color-blue-tint-text: #93C5FD;
+  --color-green-tint-bg: rgba(34, 197, 94, 0.15);
+  --color-green-tint-text: #86EFAC;
+  --color-yellow-tint-bg: rgba(234, 179, 8, 0.15);
+  --color-yellow-tint-text: #FDE047;
+  --color-red-tint-bg: rgba(239, 68, 68, 0.15);
+  --color-red-tint-text: #FCA5A5;
+
+  --textbox-shadow: rgba(96, 165, 250, 0.2);
+}
+
+/* Optional: respect OS-level preference automatically when no explicit
+   data-theme attribute is set (remove if you want manual toggle only) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* duplicate the same block above, or better: apply .dark class via JS
+       on load based on matchMedia so you have one source of truth */
+  }
 }
 
 .sr-only {
