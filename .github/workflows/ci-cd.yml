@@ -61,41 +61,17 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     needs: [ci, storybook-preview]
-    name: Deploy to VPS
+    name: Publish to npm
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
+          registry-url: https://registry.npmjs.org/
           cache: npm
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist/
-      - uses: actions/download-artifact@v4
-        with:
-          name: storybook
-          path: storybook-static/
-      - name: Deploy to VPS
-        run: |
-          echo "================================================"
-          echo "  Deploying to VPS..."
-          echo "================================================"
-          echo ""
-          echo "⚠️  VPS deployment is not integrated yet."
-          echo "   This step is a placeholder and will be"
-          echo "   implemented when the VPS server is ready."
-          echo ""
-          echo "   To integrate:"
-          echo "   1. Add server SSH keys as GH secrets"
-          echo "   2. Use rsync/scp to copy dist/ & storybook-static/"
-          echo "   3. Add post-deploy hooks (restart services)"
-          echo ""
-          echo "   Storybook preview:"
-          echo "   - Attach storybook-static/ to your web server"
-          echo "   - Available at: https://your-vps.com/storybook"
-          echo ""
-          echo "================================================"
-          echo "  ✅ Deployment Pipeline Completed!"
-          echo "================================================"
+      - run: npm ci
+      - run: npm run build
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
