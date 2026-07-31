@@ -101,7 +101,7 @@ function App() {
 Import the stylesheet once at your app's entry point:
 
 ```tsx
-import "lumina-components/dist/style.css";
+import "lumina-components/dist/lumina-components.css";
 ```
 
 ## 📚 Documentation
@@ -226,6 +226,43 @@ Override styles as needed:
 ```tsx
 <Button className="my-custom-class" style={{ backgroundColor: "red" }} />
 ```
+
+### 🎨 Theming & overriding styles
+
+The built CSS is fully tokenized using CSS custom properties, so you can theme or override any part of the library without touching the source. Every component references semantic tokens (like `--accent` or `--text-primary`) that you can redefine in plain CSS.
+
+```css
+/* app.css */
+:root {
+  --accent: #7C3AED;
+  --accent-hover: #6D28D9;
+  --surface-border: #E5E7EB;
+  --text-primary: #111827;
+}
+```
+
+Each token maps to a specific component part. For example, button colors live under `--button-*`, textbox colors under `--textbox-*`, and so on.
+
+```css
+:root {
+  --button-primary-bg: #7C3AED;
+  --button-primary-hover: #6D28D9;
+  --textbox-border: #D1D5DB;
+  --textbox-border-focus: #7C3AED;
+}
+```
+
+Dark mode tokens can be overridden the same way under `[data-theme="dark"]`:
+
+```css
+[data-theme="dark"] {
+  --accent: #A78BFA;
+  --surface-bg: #111827;
+  --surface-border: #374151;
+}
+```
+
+> **Note:** CSS variables are case-sensitive and inherit, so overriding a token on `:root` affects every component in the tree unless you scope it to a subset of your app.
 
 ## ♿ Accessibility
 
